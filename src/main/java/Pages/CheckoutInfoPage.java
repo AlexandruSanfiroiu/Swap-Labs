@@ -1,22 +1,16 @@
 package Pages;
 
+import Utils.BasePage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 
-public class CheckoutInfoPage {
-    WebDriver driver;
-    WebDriverWait wait;
+public class CheckoutInfoPage extends BasePage {
+
 
     public CheckoutInfoPage(WebDriver driver){
-        this.driver=driver;
-        this.wait=new WebDriverWait(driver, Duration.ofSeconds(15));
-        PageFactory.initElements(driver,this);
+        super(driver);
     }
 
 
@@ -44,13 +38,13 @@ public class CheckoutInfoPage {
 
     public void writePersonalInformation(String firstName,String lastName,String postalCode){
 
-        firstNameInput.sendKeys(firstName);
-        lastNameInput.sendKeys(lastName);
-        postalCodeInput.sendKeys(postalCode);
+        type(firstNameInput, firstName);
+        type(lastNameInput, lastName);
+        type(postalCodeInput, postalCode);
     }
 
     public void continueTheCheckout(){
-        continueButton.click();
+        click(continueButton);
     }
 
 

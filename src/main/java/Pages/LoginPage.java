@@ -1,23 +1,18 @@
 package Pages;
 
+import Utils.BasePage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 
-public class LoginPage
-{
-    WebDriver driver;
-    WebDriverWait wait;
+
+public class LoginPage extends BasePage{
+
 
     public LoginPage(WebDriver driver){
-        this.driver=driver;
-        this.wait=new WebDriverWait(driver, Duration.ofSeconds(30));
-        PageFactory.initElements(driver,this);
+        super(driver);
     }
 
    @FindBy(css = "input[id=\"user-name\"]")
@@ -53,18 +48,18 @@ public class LoginPage
 
 
     public void writeCredentials(String username, String password){
-        usernameInput.sendKeys(username);
-        passwordInput.sendKeys(password);
+        type(usernameInput,username);
+        type(passwordInput,password);
 
     }
 
     public void openMenu(){
-        menuButton.click();
+        click(menuButton);
 
     }
 
     public void clickLogin(){
-        loginButton.click();
+        click(loginButton);
 
     }
 

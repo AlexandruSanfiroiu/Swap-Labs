@@ -1,4 +1,4 @@
-package Pages;
+package Utils;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -32,7 +32,6 @@ public abstract class BasePage {
         field.sendKeys(text);
     }
 
-    protected String getText(WebElement element) {
-        return waitForVisible(element).getText();
-    }
+
+
 }

@@ -1,22 +1,17 @@
 package Pages;
 
 
+import Utils.BasePage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 
-public class CartPage {
-    WebDriver driver;
-    WebDriverWait wait;
+public class CartPage extends BasePage {
+
 
     public CartPage(WebDriver driver){
-        this.driver=driver;
-        this.wait=new WebDriverWait(driver, Duration.ofSeconds(30));
-        PageFactory.initElements(driver, this);
+        super(driver);
     }
 
    @FindBy(xpath = "//button[contains(text(), 'Remove')]")
@@ -34,11 +29,11 @@ public class CartPage {
 
 
     public void checkoutTheCart(){
-        checkoutButton.click();
+        click(checkoutButton);
     }
 
     public void removeProduct(){
-        removeButton.click();
+        click(removeButton);
     }
 
 

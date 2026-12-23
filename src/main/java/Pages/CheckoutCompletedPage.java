@@ -1,22 +1,18 @@
 package Pages;
 
+import Utils.BasePage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 
-public class CheckoutCompletedPage {
-    WebDriver driver;
-    WebDriverWait wait;
+
+
+public class CheckoutCompletedPage extends BasePage {
 
     public CheckoutCompletedPage(WebDriver driver){
-        this.driver=driver;
-        this.wait=new WebDriverWait(driver, Duration.ofSeconds(15));
-        PageFactory.initElements(driver,this);
+        super(driver);
     }
 
     @FindBy(css = "img[data-test=\"pony-express\"]")
@@ -48,7 +44,7 @@ public class CheckoutCompletedPage {
     }
 
     public void finnishCheckout(){
-        finnishButton.click();
+        click(finnishButton);
     }
 
 }
